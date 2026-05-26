@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier League Betting</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url("../Anfield.jpeg") no-repeat center/cover;
+color:white;
+text-align:center;
+}
+
+header{
+background:#0a0f2c;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+header h2{
+margin:0;
+}
+
+nav a{
+margin:0 10px;
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.main{
+padding:20px;
+}
+
+.title{
+font-size:32px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.subtitle{
+margin-bottom:20px;
+}
+
+.teams{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+max-width:800px;
+margin:auto;
+}
+
+.team{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+border:2px solid rgba(255,255,255,0.3);
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.team:hover{
+transform:scale(1.05);
+}
+
+.team img{
+width:80px;
+}
+
+.team-name{
+margin-top:10px;
+font-weight:bold;
+}
+
+.form-box{
+margin-top:30px;
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:10px;
+max-width:400px;
+margin-left:auto;
+margin-right:auto;
+border:2px solid rgba(255,255,255,0.3);
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+select,input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+}
+
+button{
+background:linear-gradient(#d90303,#ec0707);
+border:none;
+padding:12px;
+width:100%;
+font-size:16px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+.footer{
+display:flex;
+justify-content:space-around;
+align-items:center;
+background:linear-gradient(180deg,#0e223a,#081625);
+padding:10px 5px;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.item{
+display:flex;
+align-items:center;
+gap:8px;
+color:#ffffff;
+font-size:12px;
+font-weight:600;
+letter-spacing:0.5px;
+}
+
+.icon{
+width:18px;
+height:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.icon svg{
+width:100%;
+height:100%;
+fill:#00c8ff;
+}
+
+.gift svg{
+fill:#ffb400;
+}
+
+.clock svg{
+fill:#00ff9c;
+}
+
+.item span{
+text-transform:uppercase;
+}
+
+.flag{
+font-size:18px;
+}
+
+.winner-prize{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+margin-top:20px;
+padding:15px;
+background:rgba(0,0,0,0.6);
+border-radius:8px;
+font-size:18px;
+font-weight:bold;
+color:#fff;
+}
+
+.auth-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+
+.auth-modal{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-radius:25px;
+max-width:420px;
+width:90%;
+box-shadow:0 15px 50px rgba(0,0,0,0.3);
+border:1px solid rgba(255,255,255,0.2);
+padding:35px;
+transition:all 0.3s ease;
+}
+
+.auth-modal:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 60px rgba(0,0,0,0.4);
+}
+
+.auth-modal h3{
+margin-top:0;
+margin-bottom:25px;
+text-align:center;
+color:#fff;
+font-size:28px;
+font-weight:600;
+background:linear-gradient(135deg,#d90303,#ec0707);
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 2px 10px rgba(217,3,3,0.3);
+}
+
+.auth-tabs{
+display:flex;
+margin-bottom:25px;
+background:rgba(0,0,0,0.3);
+border-radius:15px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.auth-tab{
+flex:1;
+padding:15px;
+background:none;
+border:none;
+color:#fff;
+cursor:pointer;
+transition:all 0.3s ease;
+font-size:15px;
+font-weight:500;
+position:relative;
+}
+
+.auth-tab:hover{
+background:rgba(255,255,255,0.05);
+}
+
+.auth-tab.active{
+background:linear-gradient(135deg,rgba(217,3,3,0.3),rgba(236,7,7,0.3));
+border:1px solid rgba(217,3,3,0.2);
+}
+
+.auth-form{
+display:none;
+animation:fadeIn 0.5s ease;
+}
+
+.auth-form.active{
+display:block;
+}
+
+@keyframes fadeIn{
+from{ opacity:0; transform:translateY(10px); }
+to{ opacity:1; transform:translateY(0); }
+}
+
+.auth-input{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:1px solid rgba(255,255,255,0.2);
+border-radius:12px;
+background:rgba(255,255,255,0.05);
+color:#fff;
+font-size:15px;
+box-sizing:border-box;
+transition:all 0.3s ease;
+backdrop-filter:blur(5px);
+-webkit-backdrop-filter:blur(5px);
+}
+
+.auth-input:focus{
+outline:none;
+border-color:rgba(217,3,3,0.5);
+background:rgba(255,255,255,0.1);
+box-shadow:0 0 20px rgba(217,3,3,0.2);
+transform:translateY(-2px);
+}
+
+.auth-input::placeholder{
+color:rgba(255,255,255,0.6);
+font-style:italic;
+}
+
+.auth-button{
+width:100%;
+padding:15px;
+background:linear-gradient(135deg,#d90303,#ec0707);
+border:none;
+border-radius:15px;
+color:#fff;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+margin-top:15px;
+transition:all 0.3s ease;
+box-shadow:0 6px 25px rgba(217,3,3,0.4);
+position:relative;
+overflow:hidden;
+}
+
+.auth-button::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+transition:left 0.5s ease;
+}
+
+.auth-button:hover::before{
+left:100%;
+}
+
+.auth-button:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 30px rgba(217,3,3,0.5);
+}
+
+.auth-button:active{
+transform:translateY(-1px);
+}
+
+/* Welcome message styling */
+.welcome-message{
+background:linear-gradient(135deg,rgba(0,255,156,0.1),rgba(0,255,156,0.05));
+border:1px solid rgba(0,255,156,0.3);
+border-radius:12px;
+padding:15px;
+margin:20px 0;
+color:#00ff9c;
+text-align:center;
+font-size:13px;
+font-weight:500;
+}
+
+.auth-divider{
+display:flex;
+align-items:center;
+margin:20px 0;
+color:rgba(255,255,255,0.5);
+font-size:13px;
+}
+
+.auth-divider::before,
+.auth-divider::after{
+content:'';
+flex:1;
+height:1px;
+background:rgba(255,255,255,0.2);
+}
+
+.auth-divider span{
+padding:0 15px;
+}
+
+.bet-input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+box-sizing:border-box;
+}
+
+/* iOS Glass Card Design - Glassmorphism */
+.glass-card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+}
+
+.glass-card-dark{
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.odds-display{
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+padding:20px;
+margin:20px 0;
+}
+
+.team-odds{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.1);
+transition:all 0.3s ease;
+}
+
+.team-odds:hover{
+background:rgba(255,255,255,0.05);
+margin:0 -10px;
+padding:12px 10px;
+border-radius:10px;
+}
+
+.team-odds:last-child{
+border-bottom:none;
+}
+
+.odds-value{
+background:linear-gradient(135deg,rgba(217,3,3,0.8),rgba(236,7,7,0.8));
+padding:8px 15px;
+border-radius:12px;
+font-weight:bold;
+font-size:14px;
+box-shadow:0 4px 15px rgba(217,3,3,0.3);
+transition:all 0.3s ease;
+}
+
+.odds-value:hover{
+transform:scale(1.05);
+box-shadow:0 6px 20px rgba(217,3,3,0.4);
+}
+
+.wallet-section{
+position:fixed;
+top:80px;
+right:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+padding:20px;
+min-width:220px;
+z-index:100;
+transition:all 0.3s ease;
+}
+
+.wallet-section:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 40px rgba(0,0,0,0.15);
+}
+
+.balance{
+font-size:28px;
+font-weight:bold;
+background:linear-gradient(135deg,#d90303,#ec0707);
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin:15px 0;
+text-shadow:0 2px 10px rgba(217,3,3,0.3);
+}
+
+.wallet-buttons{
+display:flex;
+gap:12px;
+margin-top:15px;
+}
+
+.wallet-btn{
+flex:1;
+padding:12px;
+background:linear-gradient(135deg,rgba(217,3,3,0.8),rgba(236,7,7,0.8));
+border:none;
+border-radius:12px;
+color:#fff;
+cursor:pointer;
+font-size:13px;
+font-weight:600;
+transition:all 0.3s ease;
+box-shadow:0 4px 15px rgba(217,3,3,0.3);
+}
+
+.wallet-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 20px rgba(217,3,3,0.4);
+}
+
+.bet-slip{
+position:fixed;
+top:80px;
+left:20px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+padding:20px;
+min-width:280px;
+max-width:320px;
+max-height:450px;
+overflow-y:auto;
+z-index:100;
+transition:all 0.3s ease;
+}
+
+.bet-slip:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 40px rgba(0,0,0,0.15);
+}
+
+.bet-slip h4{
+margin:0 0 20px 0;
+color:#fff;
+text-align:center;
+font-size:18px;
+font-weight:600;
+}
+
+.bet-item{
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+padding:15px;
+margin:8px 0;
+font-size:13px;
+transition:all 0.3s ease;
+}
+
+.bet-item:hover{
+transform:translateX(2px);
+border-color:rgba(217,3,3,0.3);
+}
+
+.bet-item-remove{
+float:right;
+color:#ff4444;
+cursor:pointer;
+font-weight:bold;
+font-size:16px;
+transition:all 0.3s ease;
+}
+
+.bet-item-remove:hover{
+color:#ff6666;
+transform:scale(1.2);
+}
+
+.total-odds{
+background:linear-gradient(135deg,rgba(217,3,3,0.2),rgba(236,7,7,0.2));
+padding:15px;
+margin:15px 0;
+border-radius:15px;
+text-align:center;
+font-weight:bold;
+font-size:16px;
+border:1px solid rgba(217,3,3,0.3);
+}
+
+.place-bet-btn{
+width:100%;
+padding:15px;
+background:linear-gradient(135deg,#d90303,#ec0707);
+border:none;
+border-radius:15px;
+color:#fff;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+transition:all 0.3s ease;
+box-shadow:0 6px 25px rgba(217,3,3,0.4);
+}
+
+.place-bet-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 30px rgba(217,3,3,0.5);
+}
+
+.bonus-section{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+padding:20px;
+margin:20px 0;
+border:1px solid rgba(255,183,0,0.3);
+}
+
+.bonus-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0;
+border-bottom:1px solid rgba(255,183,0,0.2);
+transition:all 0.3s ease;
+}
+
+.bonus-item:hover{
+background:rgba(255,183,0,0.05);
+margin:0 -10px;
+padding:12px 10px;
+border-radius:10px;
+}
+
+.bonus-item:last-child{
+border-bottom:none;
+}
+
+.claim-bonus-btn{
+background:linear-gradient(135deg,#ffb400,#ff8800);
+border:none;
+padding:8px 15px;
+border-radius:10px;
+color:#fff;
+cursor:pointer;
+font-size:13px;
+font-weight:600;
+transition:all 0.3s ease;
+box-shadow:0 4px 15px rgba(255,183,0,0.3);
+}
+
+.claim-bonus-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 20px rgba(255,183,0,0.4);
+}
+
+.history-section{
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+padding:20px;
+margin:20px 0;
+max-height:350px;
+overflow-y:auto;
+}
+
+.history-item{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+padding:15px;
+margin:8px 0;
+font-size:13px;
+border-left:3px solid #d90303;
+transition:all 0.3s ease;
+}
+
+.history-item:hover{
+transform:translateX(5px);
+border-left-color:#ec0707;
+box-shadow:0 4px 20px rgba(217,3,3,0.2);
+}
+
+.cash-out-btn{
+background:linear-gradient(135deg,rgba(217,3,3,0.8),rgba(236,7,7,0.8));
+border:none;
+padding:8px 15px;
+border-radius:10px;
+color:#fff;
+cursor:pointer;
+font-size:13px;
+font-weight:600;
+margin-top:8px;
+transition:all 0.3s ease;
+box-shadow:0 4px 15px rgba(217,3,3,0.3);
+}
+
+.cash-out-btn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 20px rgba(217,3,3,0.4);
+}
+
+.mpesa-modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(5px);
+-webkit-backdrop-filter:blur(5px);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+
+.mpesa-content{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+-webkit-backdrop-filter:blur(10px);
+border-radius:20px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.1);
+padding:35px;
+max-width:420px;
+width:90%;
+border:1px solid rgba(217,3,3,0.3);
+box-shadow:0 15px 50px rgba(0,0,0,0.3);
+}
+
+.mpesa-input{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:1px solid rgba(255,255,255,0.2);
+border-radius:12px;
+background:rgba(255,255,255,0.05);
+color:#fff;
+font-size:14px;
+box-sizing:border-box;
+transition:all 0.3s ease;
+}
+
+.mpesa-input:focus{
+outline:none;
+border-color:rgba(217,3,3,0.5);
+background:rgba(255,255,255,0.1);
+box-shadow:0 0 20px rgba(217,3,3,0.2);
+}
+
+.mpesa-input::placeholder{
+color:rgba(255,255,255,0.6);
+}
+
+.hidden{
+display:none;
+}
+
+/* Page Navigation */
+.page{
+display:none;
+animation:fadeIn 0.5s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fadeIn{
+from{ opacity:0; transform:translateY(20px); }
+to{ opacity:1; transform:translateY(0); }
+}
+
+/* Enhanced Navigation */
+nav a{
+position:relative;
+transition:all 0.3s ease;
+}
+
+nav a::after{
+content:'';
+position:absolute;
+bottom:-2px;
+left:0;
+width:0;
+height:2px;
+background:linear-gradient(90deg,#d90303,#ec0707);
+transition:width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after{
+width:100%;
+}
+
+nav a.active{
+color:#d90303;
+}
+
+/* Enhanced Table Styles */
+.player-table{
+width:100%;
+border-collapse:collapse;
+margin:10px 0;
+}
+
+.player-table th,
+.player-table td{
+padding:12px;
+text-align:left;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.player-table th{
+background:rgba(217,3,3,0.2);
+font-weight:600;
+color:#fff;
+font-size:13px;
+}
+
+.player-table td{
+color:#fff;
+font-size:12px;
+}
+
+.player-table tr:hover{
+background:rgba(255,255,255,0.05);
+}
+
+.player-flag{
+font-size:16px;
+margin-right:8px;
+}
+
+.team-badge{
+width:20px;
+height:20px;
+border-radius:50%;
+margin-right:8px;
+vertical-align:middle;
+}
+
+.live-indicator{
+background:linear-gradient(135deg,#00ff9c,#00cc7a);
+color:#000;
+padding:2px 8px;
+border-radius:12px;
+font-size:10px;
+font-weight:bold;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{ opacity:1; }
+50%{ opacity:0.7; }
+100%{ opacity:1; }
+}
+
+.fixture-status{
+font-size:11px;
+padding:2px 6px;
+border-radius:8px;
+font-weight:600;
+}
+
+.status-live{
+background:rgba(0,255,156,0.2);
+color:#00ff9c;
+}
+
+.status-upcoming{
+background:rgba(255,255,255,0.1);
+color:#fff;
+}
+
+.status-finished{
+background:rgba(255,183,0,0.2);
+color:#ffb400;
+}
+
+.league-position{
+font-weight:bold;
+font-size:14px;
+width:30px;
+}
+
+.points{
+font-weight:600;
+color:#d90303;
+}
+
+.form-indicator{
+display:flex;
+gap:2px;
+}
+
+.form-dot{
+width:8px;
+height:8px;
+border-radius:50%;
+font-size:8px;
+}
+
+.form-w{ background:#00ff9c; }
+.form-d{ background:#ffb400; }
+.form-l{ background:#ff4444; }
+
+</style>
+</head>
+
+<body>
+
+<!-- Authentication Overlay -->
+<div class="auth-overlay" id="authOverlay">
+<div class="auth-modal">
+<h3>🏆 Premier League Betting</h3>
+<div class="welcome-message">
+Join the ultimate betting experience with real-time odds and exclusive bonuses!
+</div>
+
+<div class="auth-tabs">
+<button class="auth-tab active" onclick="switchTab('login')">🔐 Login</button>
+<button class="auth-tab" onclick="switchTab('signup')">✨ Sign Up</button>
+</div>
+
+<!-- Login Form -->
+<div class="auth-form active" id="loginForm">
+<input type="text" class="auth-input" placeholder="👤 Username or Email" id="loginUsername">
+<input type="password" class="auth-input" placeholder="🔒 Password" id="loginPassword">
+<button class="auth-button" onclick="login()">🚀 Login to Account</button>
+
+<div class="auth-divider">
+<span>or continue with</span>
+</div>
+
+<div style="display:flex; gap:10px; margin-top:15px;">
+<button class="wallet-btn" style="flex:1; background:linear-gradient(135deg,#4285f4,#0d7dfd);" onclick="socialLogin('google')">
+🌐 Google</button>
+<button class="wallet-btn" style="flex:1; background:linear-gradient(135deg,#075e54,#00a86b);" onclick="socialLogin('whatsapp')">
+💬 WhatsApp</button>
+</div>
+</div>
+
+<!-- Signup Form -->
+<div class="auth-form" id="signupForm">
+<input type="text" class="auth-input" placeholder="👤 Choose Username" id="signupUsername">
+<input type="email" class="auth-input" placeholder="📧 Email Address" id="signupEmail">
+<input type="tel" class="auth-input" placeholder="📱 Phone Number (07XXXXXXXX)" id="signupPhone">
+<input type="password" class="auth-input" placeholder="🔒 Create Password" id="signupPassword">
+<input type="password" class="auth-input" placeholder="🔒 Confirm Password" id="signupConfirmPassword">
+<button class="auth-button" onclick="signup()">🎯 Create Account</button>
+
+<div style="margin-top:15px; font-size:12px; color:rgba(255,255,255,0.7); text-align:center;">
+By signing up, you agree to our Terms & Conditions and Privacy Policy
+</div>
+</div>
+
+<div style="margin-top:20px; text-align:center; font-size:12px; color:rgba(255,255,255,0.6);">
+🔒 Secure authentication • 256-bit encryption • GDPR compliant
+</div>
+</div>
+</div>
+
+<header>
+<h2>Premier League Betting</h2>
+
+<nav>
+<a href="#" onclick="showPage('home')" class="nav-link active">Home</a>
+<a href="#" onclick="showPage('odds')" class="nav-link">Live Odds</a>
+<a href="#" onclick="showPage('bonus')" class="nav-link">Promotions</a>
+<a href="#" onclick="showPage('history')" class="nav-link">History</a>
+<a href="#" onclick="showPage('settings')" class="nav-link">Settings</a>
+</nav>
+</header>
+
+
+<!-- Wallet Section -->
+<div class="wallet-section" id="walletSection" style="display:none;">
+<h4 style="color:#fff; margin:0 0 10px 0;">My Wallet</h4>
+<div class="balance" id="userBalance">KSH 0</div>
+<div class="wallet-buttons">
+<button class="wallet-btn" onclick="showDepositModal()">Deposit</button>
+<button class="wallet-btn" onclick="showWithdrawModal()">Withdraw</button>
+</div>
+</div>
+
+<!-- Bet Slip -->
+<div class="bet-slip" id="betSlip" style="display:none;">
+<h4>Bet Slip</h4>
+<div id="betSlipContent">
+<p style="color:#ccc; text-align:center;">No bets selected</p>
+</div>
+</div>
+
+<!-- Home Page -->
+<div class="page active" id="homePage">
+<div class="main">
+<div class="title">WHO WILL WIN THE PREMIER LEAGUE?</div>
+<div class="subtitle">Select your team & predict the winning point total</div>
+
+<div class="teams">
+<div class="team" onclick="selectTeam('Arsenal')">
+<img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg">
+<div class="team-name">Arsenal</div>
+</div>
+
+<div class="team" onclick="selectTeam('Man City')">
+<img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg">
+<div class="team-name">Man City</div>
+</div>
+
+<div class="team" onclick="selectTeam('Man United')">
+<img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg">
+<div class="team-name">Man United</div>
+</div>
+
+<div class="team" onclick="selectTeam('Chelsea')">
+<img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg">
+<div class="team-name">Chelsea</div>
+</div>
+
+<div class="team" onclick="selectTeam('Liverpool')">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg">
+<div class="team-name">Liverpool</div>
+</div>
+
+<div class="team" onclick="selectTeam('Aston Villa')">
+<img src="../aston.png">
+<div class="team-name">Aston Villa</div>
+</div>
+</div>
+
+<div class="form-box">
+<select id="team">
+<option>Select Team</option>
+<option>Arsenal</option>
+<option>Man City</option>
+<option>Man United</option>
+<option>Chelsea</option>
+<option>Liverpool</option>
+<option>Aston Villa</option>
+</select>
+
+<input type="number" placeholder="Enter points total (e.g 86)" id="points">
+
+<input type="number" class="bet-input" placeholder="Enter bet amount (min 100 KSH)" id="betAmount" min="100">
+
+<button onclick="bet()">PLACE YOUR BET</button>
+<p>MINIMUM BET AMOUNT:100KSH</p>
+</div>
+
+<div class="winner-prize">
+  <div class="flag">🇰🇪</div>
+  <span>WINNER GETS 100,000 KSH</span>
+  <span style = color:#ffb400>ON 25th MAY - LAST DAY OF PREMIER LEAGUE</span>
+</div>
+</div>
+</div>
+
+<!-- Live Odds Page -->
+<div class="page" id="oddsPage">
+<div class="main">
+<div class="title">LIVE BETTING ODDS</div>
+<div class="subtitle">Real-time odds updates every 3 seconds</div>
+
+<div class="odds-display">
+<h4 style="margin:0 0 20px 0; color:#fff;">Premier League Winner Odds</h4>
+<div class="team-odds">
+<span>Arsenal</span>
+<span class="odds-value" data-team="Arsenal">2.45</span>
+</div>
+<div class="team-odds">
+<span>Man City</span>
+<span class="odds-value" data-team="Man City">1.85</span>
+</div>
+<div class="team-odds">
+<span>Man United</span>
+<span class="odds-value" data-team="Man United">3.20</span>
+</div>
+<div class="team-odds">
+<span>Chelsea</span>
+<span class="odds-value" data-team="Chelsea">4.10</span>
+</div>
+<div class="team-odds">
+<span>Liverpool</span>
+<span class="odds-value" data-team="Liverpool">2.75</span>
+</div>
+<div class="team-odds">
+<span>Aston Villa</span>
+<span class="odds-value" data-team="Aston Villa">5.50</span>
+</div>
+</div>
+
+<div class="odds-display">
+<h4 style="margin:0 0 20px 0; color:#fff;">Top Goalscorer Odds</h4>
+<div id="topScorersList">
+<!-- Dynamic top scorers will be loaded here -->
+</div>
+</div>
+
+<div class="odds-display">
+<h4 style="margin:0 0 20px 0; color:#fff;">Live Premier League Fixtures</h4>
+<div id="liveFixtures">
+<!-- Dynamic fixtures will be loaded here -->
+</div>
+</div>
+
+<div class="odds-display">
+<h4 style="margin:0 0 20px 0; color:#fff;">League Table</h4>
+<div id="leagueTable">
+<!-- Dynamic league table will be loaded here -->
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bonus Page -->
+<div class="page" id="bonusPage">
+<div class="main">
+<div class="title">PROMOTIONS & BONUSES</div>
+<div class="subtitle">Boost your winnings with our exclusive offers</div>
+
+<div class="bonus-section">
+<h4 style="margin:0 0 20px 0; color:#ffb400;">Deposit Bonuses</h4>
+<div class="bonus-item">
+<span>First Deposit Bonus - 100% up to 1000 KSH</span>
+<button class="claim-bonus-btn" onclick="showDepositModal()">Deposit Now</button>
+</div>
+<div class="bonus-item">
+<span>Second Deposit Bonus - 50% up to 500 KSH</span>
+<button class="claim-bonus-btn" onclick="showDepositModal()">Deposit Now</button>
+</div>
+<div class="bonus-item">
+<span>Weekend Deposit Bonus - 25% up to 250 KSH</span>
+<button class="claim-bonus-btn" onclick="showDepositModal()">Deposit Now</button>
+</div>
+<div class="bonus-item">
+<span>Loyalty Bonus - 200 KSH (after 10 deposits)</span>
+<span style="color:#00ff9c; font-size:12px;">10 deposits to unlock</span>
+</div>
+<div class="bonus-item">
+<span>Refer a Friend - 100 KSH when they deposit</span>
+<button class="claim-bonus-btn" onclick="referFriend()">Refer Now</button>
+</div>
+</div>
+
+<div class="bonus-section">
+<h4 style="margin:0 0 20px 0; color:#ffb400;">Ongoing Promotions</h4>
+<div class="bonus-item">
+<span>Cash Back Tuesday - 10% on losses</span>
+<span style="color:#00ff9c; font-size:12px;">Every Tuesday</span>
+</div>
+<div class="bonus-item">
+<span>Happy Hour - Enhanced odds 6PM-8PM</span>
+<span style="color:#00ff9c; font-size:12px;">Daily</span>
+</div>
+<div class="bonus-item">
+<span>Jackpot Friday - 1M KSH Prize Pool</span>
+<span style="color:#00ff9c; font-size:12px;">Every Friday</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- History Page -->
+<div class="page" id="historyPage">
+<div class="main">
+<div class="title">BET HISTORY</div>
+<div class="subtitle">Track your betting performance</div>
+
+<div class="history-section">
+<h4 style="margin:0 0 20px 0; color:#fff;">Recent Activity</h4>
+<div id="historyContent">
+<p style="color:#ccc; text-align:center;">No bet history yet</p>
+</div>
+</div>
+
+<div class="history-section">
+<h4 style="margin:0 0 20px 0; color:#fff;">Statistics</h4>
+<div style="color:#fff; padding:10px 0;">
+<div style="display:flex; justify-content:space-between; margin:10px 0;">
+<span>Total Bets:</span>
+<span id="totalBets">0</span>
+</div>
+<div style="display:flex; justify-content:space-between; margin:10px 0;">
+<span>Total Stake:</span>
+<span id="totalStake">0 KSH</span>
+</div>
+<div style="display:flex; justify-content:space-between; margin:10px 0;">
+span>Total Winnings:</span>
+<span id="totalWinnings">0 KSH</span>
+</div>
+<div style="display:flex; justify-content:space-between; margin:10px 0;">
+<span>Win Rate:</span>
+<span id="winRate">0%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Settings Page -->
+<div class="page" id="settingsPage">
+<div class="main">
+<div class="title">SETTINGS</div>
+<div class="subtitle">Manage your account preferences</div>
+
+<div class="glass-card" style="padding:25px; margin:20px 0;">
+<h4 style="margin:0 0 20px 0; color:#fff;">Account Settings</h4>
+<div style="color:#fff;">
+<div style="margin:15px 0;">
+<label style="display:block; margin-bottom:8px;">Username</label>
+<input type="text" class="mpesa-input" value="Player123" style="width:100%;">
+</div>
+<div style="margin:15px 0;">
+<label style="display:block; margin-bottom:8px;">Email</label>
+<input type="email" class="mpesa-input" value="player@example.com" style="width:100%;">
+</div>
+<div style="margin:15px 0;">
+<label style="display:block; margin-bottom:8px;">Phone</label>
+<input type="tel" class="mpesa-input" value="0712345678" style="width:100%;">
+</div>
+</div>
+</div>
+
+<div class="glass-card" style="padding:25px; margin:20px 0;">
+<h4 style="margin:0 0 20px 0; color:#fff;">Betting Preferences</h4>
+<div style="color:#fff;">
+<div style="margin:15px 0;">
+<label style="display:flex; align-items:center; cursor:pointer;">
+<input type="checkbox" checked style="margin-right:10px;">
+<span>Enable live betting notifications</span>
+</label>
+</div>
+<div style="margin:15px 0;">
+<label style="display:flex; align-items:center; cursor:pointer;">
+<input type="checkbox" checked style="margin-right:10px;">
+<span>Show odds changes</span>
+</label>
+</div>
+<div style="margin:15px 0;">
+<label style="display:flex; align-items:center; cursor:pointer;">
+<input type="checkbox" style="margin-right:10px;">
+<span>Auto-cash out available bets</span>
+</label>
+</div>
+</div>
+</div>
+
+<div class="glass-card" style="padding:25px; margin:20px 0;">
+<h4 style="margin:0 0 20px 0; color:#fff;">Security</h4>
+<div style="color:#fff;">
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="changePassword()">Change Password</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="enableTwoFactor()">Enable Two-Factor Auth</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="exportData()">Export Betting Data</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="clearCache()">Clear Cache</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%; background:linear-gradient(135deg,#ff4444,#cc0000);" onclick="logout()">Logout</button>
+</div>
+</div>
+</div>
+
+<div class="glass-card" style="padding:25px; margin:20px 0;">
+<h4 style="margin:0 0 20px 0; color:#fff;">Quick Navigation</h4>
+<div style="color:#fff;">
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showPage('home')">🏠 Home</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showPage('odds')">📊 Live Odds</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showPage('bonus')">🎁 Promotions</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showPage('history')">📜 History</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showDepositModal()">💳 Deposit</button>
+</div>
+<div style="margin:15px 0;">
+<button class="wallet-btn" style="width:100%;" onclick="showWithdrawModal()">💸 Withdraw</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<!-- M-Pesa Modal -->
+<div class="mpesa-modal hidden" id="mpesaModal">
+<div class="mpesa-content">
+<h3 style="margin:0 0 20px 0; color:#fff;" id="mpesaTitle">M-Pesa Transaction</h3>
+<input type="tel" class="mpesa-input" placeholder="Phone Number (07XXXXXXXX)" id="mpesaPhone">
+<input type="number" class="mpesa-input" placeholder="Amount" id="mpesaAmount" min="1">
+<div style="display:flex; gap:10px; margin-top:20px;">
+<button class="wallet-btn" onclick="closeMpesaModal()" style="background:#ff4444;">Cancel</button>
+<button class="wallet-btn" onclick="processMpesa()" id="mpesaActionBtn" style="background:#00ff9c;">Process</button>
+</div>
+</div>
+</div>
+
+<div class="footer">
+
+  <!-- LIVE IN-PLAY ACTION -->
+  <div class="item">
+    <div class="icon">
+      <!-- Lightning Icon -->
+      <svg viewBox="0 0 24 24">
+        <path d="M13 2L3 14h7l-1 8 10-12h-7z"/>
+      </svg>
+    </div>
+    <span>LIVE IN-PLAY ACTION!</span>
+  </div>
+
+  <!-- BONUS OFFERS -->
+  <div class="item">
+    <div class="icon gift">
+      <!-- Gift Icon -->
+      <svg viewBox="0 0 24 24">
+        <path d="M20 7h-2.18A3 3 0 0015 3a3 3 0 00-3 3 3 3 0 00-3-3 3 3 0 00-2.82 4H4v4h1v9h14v-9h1V7zM9 5a1 1 0 110 2H8a1 1 0 011-2zm6 0a1 1 0 110 2h-1a1 1 0 011-2z"/>
+      </svg>
+    </div>
+    <span>BONUS OFFERS & REWARDS!</span>
+  </div>
+
+  <!-- 24/7 SUPPORT -->
+  <div class="item">
+    <div class="icon clock">
+      <!-- Clock Icon -->
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11h-5V7h2v4h3v2z"/>
+      </svg>
+    </div>
+    <span>24/7 SUPPORT AVAILABLE</span>
+  </div>
+
+</div>
+
+</div>
+
+
+<script>
+let isAuthenticated = false;
+let userBalance = 0;
+let betSlip = [];
+let betHistory = [];
+let currentTransaction = '';
+let oddsUpdateInterval;
+
+// Initialize Betika features
+function initializeBetikaFeatures() {
+updateBalanceDisplay();
+startLiveOdds();
+}
+
+// Authentication functions
+function switchTab(tab) {
+const loginTab = document.querySelector('.auth-tab[onclick="switchTab(\'login\')"]');
+const signupTab = document.querySelector('.auth-tab[onclick="switchTab(\'signup\')"]');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+
+if (tab === 'login') {
+loginTab.classList.add('active');
+signupTab.classList.remove('active');
+loginForm.classList.add('active');
+signupForm.classList.remove('active');
+} else {
+loginTab.classList.remove('active');
+signupTab.classList.add('active');
+loginForm.classList.remove('active');
+signupForm.classList.add('active');
+}
+}
+
+function login() {
+const username = document.getElementById('loginUsername').value;
+const password = document.getElementById('loginPassword').value;
+
+if (!username || !password) {
+alert('Please enter username and password');
+return;
+}
+
+// Simulate authentication
+isAuthenticated = true;
+document.getElementById('authOverlay').style.display = 'none';
+showBetikaFeatures();
+alert('Login successful! Welcome to Premier League Betting!');
+}
+
+function signup() {
+const username = document.getElementById('signupUsername').value;
+const email = document.getElementById('signupEmail').value;
+const phone = document.getElementById('signupPhone').value;
+const password = document.getElementById('signupPassword').value;
+const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+if (!username || !email || !phone || !password || !confirmPassword) {
+alert('Please fill all fields');
+return;
+}
+
+if (username.length < 3) {
+alert('Username must be at least 3 characters long');
+return;
+}
+
+if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+alert('Please enter a valid email address');
+return;
+}
+
+if (!phone.match(/^07[0-9]{8}$/)) {
+alert('Please enter a valid phone number (07XXXXXXXX)');
+return;
+}
+
+if (password.length < 6) {
+alert('Password must be at least 6 characters long');
+return;
+}
+
+if (password !== confirmPassword) {
+alert('Passwords do not match');
+return;
+}
+
+// Simulate registration
+isAuthenticated = true;
+document.getElementById('authOverlay').style.display = 'none';
+showBetikaFeatures();
+alert('Registration successful! Make your first deposit to claim 100% bonus up to 1000 KSH!');
+}
+
+// Social login functions
+function socialLogin(provider) {
+let message = '';
+switch(provider) {
+case 'google':
+message = 'Google authentication initiated! Redirecting to Google...';
+break;
+case 'whatsapp':
+message = 'WhatsApp authentication initiated! Check your WhatsApp for verification code...';
+break;
+default:
+message = 'Social authentication initiated!';
+}
+
+alert(message);
+
+// Simulate social login success
+setTimeout(() => {
+isAuthenticated = true;
+document.getElementById('authOverlay').style.display = 'none';
+showBetikaFeatures();
+alert(`Welcome! You've successfully logged in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}! Make your first deposit to claim 100% bonus up to 1000 KSH!`);
+}, 2000);
+}
+
+// Page Navigation
+function showPage(pageName) {
+// Hide all pages
+const pages = document.querySelectorAll('.page');
+pages.forEach(page => page.classList.remove('active'));
+
+// Remove active class from all nav links
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => link.classList.remove('active'));
+
+// Show selected page
+document.getElementById(pageName + 'Page').classList.add('active');
+
+// Add active class to clicked nav link
+event.target.classList.add('active');
+}
+
+// Show Betika features after authentication
+function showBetikaFeatures() {
+document.getElementById('walletSection').style.display = 'block';
+document.getElementById('betSlip').style.display = 'block';
+initializeBetikaFeatures();
+loadRealTimeData();
+}
+
+// Settings Functions
+function changePassword() {
+const newPassword = prompt('Enter new password:');
+if (newPassword && newPassword.length >= 6) {
+alert('Password changed successfully!');
+} else {
+alert('Password must be at least 6 characters long');
+}
+}
+
+function enableTwoFactor() {
+const confirmation = confirm('Enable Two-Factor Authentication? You will need to verify your identity on each login.');
+if (confirmation) {
+alert('Two-Factor Authentication enabled! Verification code sent to your phone.');
+}
+}
+
+function exportData() {
+const data = {
+balance: userBalance,
+betHistory: betHistory,
+betSlip: betSlip,
+exportDate: new Date().toISOString()
+};
+
+const dataStr = JSON.stringify(data, null, 2);
+const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+const exportFileDefaultName = `betting_data_${new Date().getTime()}.json`;
+
+const linkElement = document.createElement('a');
+linkElement.setAttribute('href', dataUri);
+linkElement.setAttribute('download', exportFileDefaultName);
+linkElement.click();
+
+alert('Betting data exported successfully!');
+}
+
+function clearCache() {
+const confirmation = confirm('Clear all cached data? This will reset your local session.');
+if (confirmation) {
+localStorage.clear();
+sessionStorage.clear();
+alert('Cache cleared successfully!');
+}
+}
+
+function logout() {
+const confirmation = confirm('Are you sure you want to logout?');
+if (confirmation) {
+isAuthenticated = false;
+userBalance = 0;
+betSlip = [];
+betHistory = [];
+document.getElementById('authOverlay').style.display = 'flex';
+document.getElementById('walletSection').style.display = 'none';
+document.getElementById('betSlip').style.display = 'none';
+showPage('home');
+alert('Logged out successfully!');
+}
+}
+
+// Real-time Premier League Data
+let fixturesUpdateInterval;
+let topScorersUpdateInterval;
+
+function loadRealTimeData() {
+loadTopScorers();
+loadLiveFixtures();
+loadLeagueTable();
+
+// Update data every 30 seconds
+fixturesUpdateInterval = setInterval(loadLiveFixtures, 30000);
+topScorersUpdateInterval = setInterval(loadTopScorers, 60000);
+}
+
+function loadTopScorers() {
+const topScorers = [
+{ name: 'Erling Haaland', nationality: '🇳🇴', team: 'Man City', goals: 25, odds: 1.65 },
+{ name: 'Mohamed Salah', nationality: '🇪🇬', team: 'Liverpool', goals: 18, odds: 3.20 },
+{ name: 'Bukayo Saka', nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', team: 'Arsenal', goals: 14, odds: 4.50 },
+{ name: 'Marcus Rashford', nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', team: 'Man United', goals: 12, odds: 6.80 },
+{ name: 'Son Heung-min', nationality: '🇰🇷', team: 'Tottenham', goals: 11, odds: 8.20 },
+{ name: 'James Maddison', nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', team: 'Tottenham', goals: 10, odds: 9.50 },
+{ name: 'Ollie Watkins', nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', team: 'Aston Villa', goals: 10, odds: 9.50 },
+{ name: 'Alexander Isak', nationality: '🇸🇪', team: 'Newcastle', goals: 9, odds: 12.00 },
+{ name: 'Julian Álvarez', nationality: '🇦🇷', team: 'Man City', goals: 9, odds: 12.00 },
+{ name: 'Jarrod Bowen', nationality: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', team: 'West Ham', goals: 8, odds: 15.00 }
+];
+
+const container = document.getElementById('topScorersList');
+if (!container) return;
+
+let html = `
+<table class="player-table">
+<thead>
+<tr>
+<th>Player</th>
+<th>Team</th>
+<th>Goals</th>
+<th>Odds</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+topScorers.forEach(player => {
+html += `
+<tr>
+<td>
+<span class="player-flag">${player.nationality}</span>
+${player.name}
+</td>
+<td>
+<span class="team-badge" style="background: ${getTeamColor(player.team)}"></span>
+${player.team}
+</td>
+<td><strong>${player.goals}</strong></td>
+<td><span class="odds-value">${player.odds.toFixed(2)}</span></td>
+</tr>
+`;
+});
+
+html += '</tbody></table>';
+container.innerHTML = html;
+}
+
+function loadLiveFixtures() {
+const fixtures = [
+{ home: 'Arsenal', away: 'Chelsea', score: '2-1', status: 'LIVE', minute: '67' },
+{ home: 'Man City', away: 'Liverpool', score: '0-0', status: 'UPCOMING', time: '20:15' },
+{ home: 'Man United', away: 'Tottenham', score: '3-2', status: 'FINISHED', time: 'FT' },
+{ home: 'Aston Villa', away: 'Newcastle', score: '1-1', status: 'LIVE', minute: '45' },
+{ home: 'West Ham', away: 'Brighton', score: '0-0', status: 'UPCOMING', time: '17:30' },
+{ home: 'Everton', away: 'Brentford', score: '1-3', status: 'FINISHED', time: 'FT' }
+];
+
+const container = document.getElementById('liveFixtures');
+if (!container) return;
+
+let html = `
+<table class="player-table">
+<thead>
+<tr>
+<th>Match</th>
+<th>Score</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+fixtures.forEach(fixture => {
+let statusClass = 'status-upcoming';
+let statusText = fixture.time;
+
+if (fixture.status === 'LIVE') {
+statusClass = 'status-live';
+statusText = `<span class="live-indicator">LIVE ${fixture.minute}'</span>`;
+} else if (fixture.status === 'FINISHED') {
+statusClass = 'status-finished';
+statusText = 'FT';
+}
+
+html += `
+<tr>
+<td>
+<span class="team-badge" style="background: ${getTeamColor(fixture.home)}"></span>
+${fixture.home}
+<span style="margin:0 8px;">vs</span>
+<span class="team-badge" style="background: ${getTeamColor(fixture.away)}"></span>
+${fixture.away}
+</td>
+<td><strong>${fixture.score}</strong></td>
+<td><span class="fixture-status ${statusClass}">${statusText}</span></td>
+</tr>
+`;
+});
+
+html += '</tbody></table>';
+container.innerHTML = html;
+}
+
+function loadLeagueTable() {
+const leagueTable = [
+{ position: 1, team: 'Man City', played: 25, won: 18, drawn: 4, lost: 3, points: 58, form: ['W','W','D','W','W'] },
+{ position: 2, team: 'Arsenal', played: 25, won: 17, drawn: 5, lost: 3, points: 56, form: ['W','D','W','W','D'] },
+{ position: 3, team: 'Liverpool', played: 25, won: 16, drawn: 6, lost: 3, points: 54, form: ['W','W','L','W','W'] },
+{ position: 4, team: 'Aston Villa', played: 25, won: 15, drawn: 4, lost: 6, points: 49, form: ['D','W','L','W','W'] },
+{ position: 5, team: 'Tottenham', played: 25, won: 14, drawn: 5, lost: 6, points: 47, form: ['W','D','D','W','L'] },
+{ position: 6, team: 'Man United', played: 25, won: 12, drawn: 6, lost: 7, points: 42, form: ['L','W','D','L','W'] },
+{ position: 7, team: 'West Ham', played: 25, won: 11, drawn: 7, lost: 7, points: 40, form: ['D','W','W','D','L'] },
+{ position: 8, team: 'Chelsea', played: 25, won: 10, drawn: 8, lost: 7, points: 38, form: ['L','D','W','L','D'] }
+];
+
+const container = document.getElementById('leagueTable');
+if (!container) return;
+
+let html = `
+<table class="player-table">
+<thead>
+<tr>
+<th>Pos</th>
+<th>Team</th>
+<th>P</th>
+<th>W</th>
+<th>D</th>
+<th>L</th>
+<th>Pts</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+leagueTable.forEach(team => {
+const formDots = team.form.map(result => {
+const formClass = result === 'W' ? 'form-w' : result === 'D' ? 'form-d' : 'form-l';
+return `<span class="form-dot ${formClass}"></span>`;
+}).join('');
+
+html += `
+<tr>
+<td class="league-position">${team.position}</td>
+<td>
+<span class="team-badge" style="background: ${getTeamColor(team.team)}"></span>
+${team.team}
+</td>
+<td>${team.played}</td>
+<td>${team.won}</td>
+<td>${team.drawn}</td>
+<td>${team.lost}</td>
+<td class="points">${team.points}</td>
+<td>
+<div class="form-indicator">
+${formDots}
+</div>
+</td>
+</tr>
+`;
+});
+
+html += '</tbody></table>';
+container.innerHTML = html;
+}
+
+function getTeamColor(team) {
+const teamColors = {
+'Arsenal': '#EF0107',
+'Man City': '#6CABDD',
+'Man United': '#DA020E',
+'Chelsea': '#034694',
+'Liverpool': '#C8102E',
+'Aston Villa': '#951B31',
+'Tottenham': '#132257',
+'Newcastle': '#241F20',
+'West Ham': '#7A263A',
+'Brighton': '#0057B8',
+'Brentford': '#FF5000',
+'Everton': '#003399'
+};
+return teamColors[team] || '#666';
+}
+
+// Live odds functionality
+function startLiveOdds() {
+oddsUpdateInterval = setInterval(updateOdds, 3000); // Update every 3 seconds
+}
+
+function updateOdds() {
+const oddsElements = document.querySelectorAll('.odds-value');
+oddsElements.forEach(element => {
+const currentOdds = parseFloat(element.textContent);
+const change = (Math.random() - 0.5) * 0.1; // Random change of ±0.05
+const newOdds = Math.max(1.1, Math.min(10, currentOdds + change));
+element.textContent = newOdds.toFixed(2);
+
+// Flash effect for odds change
+element.style.background = 'rgba(255,255,0,0.3)';
+setTimeout(() => {
+element.style.background = 'rgba(255,255,255,0.2)';
+}, 500);
+});
+}
+
+// Enhanced team selection with odds
+function selectTeam(team) {
+if (!isAuthenticated) {
+alert('Please login or signup to select a team');
+return;
+}
+
+const oddsElement = document.querySelector(`.odds-value[data-team="${team}"]`);
+const odds = oddsElement ? parseFloat(oddsElement.textContent) : 2.0;
+
+// Add to bet slip
+addToBetSlip(team, odds);
+document.getElementById("team").value = team;
+}
+
+// Bet slip functionality
+function addToBetSlip(team, odds) {
+const existingBet = betSlip.find(bet => bet.team === team);
+if (existingBet) {
+alert('This team is already in your bet slip');
+return;
+}
+
+betSlip.push({
+team: team,
+odds: odds,
+type: 'Winner',
+points: '',
+amount: 100
+});
+
+updateBetSlipDisplay();
+}
+
+function removeFromBetSlip(index) {
+betSlip.splice(index, 1);
+updateBetSlipDisplay();
+}
+
+function updateBetSlipDisplay() {
+const slipContent = document.getElementById('betSlipContent');
+
+if (betSlip.length === 0) {
+slipContent.innerHTML = '<p style="color:#ccc; text-align:center;">No bets selected</p>';
+return;
+}
+
+let totalOdds = 1;
+let html = '';
+
+betSlip.forEach((bet, index) => {
+totalOdds *= bet.odds;
+html += `
+<div class="bet-item">
+<span class="bet-item-remove" onclick="removeFromBetSlip(${index})">×</span>
+<div><strong>${bet.team}</strong></div>
+<div>Odds: ${bet.odds.toFixed(2)}</div>
+<input type="number" placeholder="Points" value="${bet.points}" onchange="updateBetPoints(${index}, this.value)" style="width:100%; margin:5px 0; padding:5px; border-radius:3px; border:none;">
+<input type="number" placeholder="Amount" value="${bet.amount}" onchange="updateBetAmount(${index}, this.value)" style="width:100%; margin:5px 0; padding:5px; border-radius:3px; border:none;">
+</div>
+`;
+});
+
+html += `
+<div class="total-odds">
+Total Odds: ${totalOdds.toFixed(2)}
+</div>
+<button class="place-bet-btn" onclick="placeAllBets()">Place All Bets (${betSlip.length} bets)</button>
+`;
+
+slipContent.innerHTML = html;
+}
+
+function updateBetPoints(index, points) {
+betSlip[index].points = points;
+}
+
+function updateBetAmount(index, amount) {
+betSlip[index].amount = parseInt(amount) || 100;
+}
+
+// Enhanced betting functionality
+function bet() {
+if (!isAuthenticated) {
+alert('Please login or signup to place a bet');
+return;
+}
+
+if (betSlip.length === 0) {
+alert('Please add selections to your bet slip');
+return;
+}
+
+placeAllBets();
+}
+
+function placeAllBets() {
+let totalAmount = 0;
+let totalOdds = 1;
+
+betSlip.forEach(bet => {
+totalAmount += bet.amount;
+totalOdds *= bet.odds;
+});
+
+if (totalAmount < 100) {
+alert('Minimum total bet amount is 100 KSH');
+return;
+}
+
+if (totalAmount > userBalance) {
+alert('Insufficient balance');
+return;
+}
+
+// Process bets
+userBalance -= totalAmount;
+updateBalanceDisplay();
+
+// Add to history
+const betRecord = {
+id: Date.now(),
+date: new Date().toLocaleString(),
+bets: [...betSlip],
+totalAmount: totalAmount,
+totalOdds: totalOdds,
+potentialWin: totalAmount * totalOdds,
+status: 'Pending',
+cashOutAvailable: false
+};
+
+betHistory.unshift(betRecord);
+updateBetHistory();
+
+// Clear bet slip
+betSlip = [];
+updateBetSlipDisplay();
+
+alert(`Bets placed successfully! Total stake: ${totalAmount} KSH, Potential win: ${betRecord.potentialWin.toFixed(2)} KSH`);
+
+// Simulate cash out availability after 30 seconds
+setTimeout(() => {
+betRecord.cashOutAvailable = true;
+updateBetHistory();
+}, 30000);
+}
+
+// Wallet and M-Pesa functionality
+function updateBalanceDisplay() {
+document.getElementById('userBalance').textContent = `KSH ${userBalance}`;
+}
+
+function showDepositModal() {
+currentTransaction = 'deposit';
+document.getElementById('mpesaTitle').textContent = 'Deposit via M-Pesa';
+document.getElementById('mpesaActionBtn').textContent = 'Deposit';
+document.getElementById('mpesaModal').classList.remove('hidden');
+}
+
+function showWithdrawModal() {
+currentTransaction = 'withdraw';
+document.getElementById('mpesaTitle').textContent = 'Withdraw via M-Pesa';
+document.getElementById('mpesaActionBtn').textContent = 'Withdraw';
+document.getElementById('mpesaModal').classList.remove('hidden');
+}
+
+function closeMpesaModal() {
+document.getElementById('mpesaModal').classList.add('hidden');
+document.getElementById('mpesaPhone').value = '';
+document.getElementById('mpesaAmount').value = '';
+}
+
+function processMpesa() {
+const phone = document.getElementById('mpesaPhone').value;
+const amount = parseInt(document.getElementById('mpesaAmount').value);
+
+if (!phone || !phone.match(/^07[0-9]{8}$/)) {
+alert('Please enter a valid phone number (07XXXXXXXX)');
+return;
+}
+
+if (!amount || amount < 1) {
+alert('Please enter a valid amount');
+return;
+}
+
+if (currentTransaction === 'deposit') {
+// Simulate deposit
+userBalance += amount;
+updateBalanceDisplay();
+alert(`Deposit of ${amount} KSH successful! New balance: KSH ${userBalance}`);
+
+// Add to history
+const transaction = {
+id: Date.now(),
+date: new Date().toLocaleString(),
+type: 'Deposit',
+amount: amount,
+phone: phone,
+status: 'Completed'
+};
+
+if (!betHistory) betHistory = [];
+betHistory.unshift(transaction);
+updateBetHistory();
+
+} else if (currentTransaction === 'withdraw') {
+if (amount > userBalance) {
+alert('Insufficient balance for withdrawal');
+return;
+}
+
+if (amount < 50) {
+alert('Minimum withdrawal amount is 50 KSH');
+return;
+}
+
+// Simulate withdrawal
+userBalance -= amount;
+updateBalanceDisplay();
+alert(`Withdrawal of ${amount} KSH initiated! Funds will be sent to ${phone} within 2-10 minutes`);
+
+// Add to history
+const transaction = {
+id: Date.now(),
+date: new Date().toLocaleString(),
+type: 'Withdrawal',
+amount: amount,
+phone: phone,
+status: 'Processing'
+};
+
+if (!betHistory) betHistory = [];
+betHistory.unshift(transaction);
+updateBetHistory();
+}
+
+closeMpesaModal();
+}
+
+// Bonus system
+function claimBonus(type) {
+// All bonuses are now deposit-based - redirect to deposit
+showDepositModal();
+}
+
+function referFriend() {
+const referralCode = 'BET2024';
+const referralLink = `https://premierleaguebet.com/ref=${referralCode}`;
+
+alert(`Your referral code: ${referralCode}\nShare this link: ${referralLink}\n\nYou'll get 100 KSH when your friend makes their first deposit!`);
+}
+
+function applyDepositBonus(amount, depositCount) {
+let bonusAmount = 0;
+let bonusType = '';
+
+if (depositCount === 1) {
+// First deposit - 100% up to 1000 KSH
+bonusAmount = Math.min(amount, 1000);
+bonusType = 'First Deposit Bonus';
+} else if (depositCount === 2) {
+// Second deposit - 50% up to 500 KSH
+bonusAmount = Math.min(amount * 0.5, 500);
+bonusType = 'Second Deposit Bonus';
+} else if (depositCount >= 10) {
+// Loyalty bonus after 10 deposits
+bonusAmount = 200;
+bonusType = 'Loyalty Bonus';
+}
+
+if (bonusAmount > 0) {
+userBalance += bonusAmount;
+updateBalanceDisplay();
+
+// Add bonus to history
+const bonus = {
+id: Date.now(),
+date: new Date().toLocaleString(),
+type: 'Bonus',
+amount: bonusAmount,
+status: 'Completed',
+description: bonusType
+};
+
+betHistory.unshift(bonus);
+updateBetHistory();
+
+alert(`${bonusType} of ${bonusAmount} KSH credited to your account!`);
+}
+}
+
+// Bet history
+function updateBetHistory() {
+const historyContent = document.getElementById('historyContent');
+
+if (betHistory.length === 0) {
+historyContent.innerHTML = '<p style="color:#ccc; text-align:center;">No bet history yet</p>';
+updateStatistics();
+return;
+}
+
+updateStatistics();
+
+let html = '';
+betHistory.slice(0, 10).forEach(record => {
+if (record.type === 'Deposit' || record.type === 'Withdrawal' || record.type === 'Bonus') {
+html += `
+<div class="history-item">
+<div><strong>${record.type}</strong> - ${record.date}</div>
+<div>Amount: ${record.amount} KSH</div>
+<div>Status: ${record.status}</div>
+${record.phone ? `<div>Phone: ${record.phone}</div>` : ''}
+</div>
+`;
+} else if (record.bets) {
+html += `
+<div class="history-item">
+<div><strong>Bet #${record.id}</strong> - ${record.date}</div>
+<div>Stake: ${record.totalAmount} KSH | Odds: ${record.totalOdds.toFixed(2)}</div>
+<div>Potential Win: ${record.potentialWin.toFixed(2)} KSH</div>
+<div>Status: ${record.status}</div>
+${record.cashOutAvailable ? `<button class="cash-out-btn" onclick="cashOut(${record.id})">Cash Out</button>` : ''}
+</div>
+`;
+}
+});
+
+historyContent.innerHTML = html;
+}
+
+// Update statistics
+function updateStatistics() {
+const totalBetsElement = document.getElementById('totalBets');
+const totalStakeElement = document.getElementById('totalStake');
+const totalWinningsElement = document.getElementById('totalWinnings');
+const winRateElement = document.getElementById('winRate');
+
+if (!totalBetsElement) return;
+
+const bets = betHistory.filter(record => record.bets);
+const totalBets = bets.length;
+const totalStake = bets.reduce((sum, bet) => sum + bet.totalAmount, 0);
+const totalWinnings = bets.filter(bet => bet.status === 'Won').reduce((sum, bet) => sum + bet.potentialWin, 0);
+const winRate = totalBets > 0 ? ((bets.filter(bet => bet.status === 'Won').length / totalBets) * 100).toFixed(1) : 0;
+
+totalBetsElement.textContent = totalBets;
+totalStakeElement.textContent = `${totalStake} KSH`;
+totalWinningsElement.textContent = `${totalWinnings} KSH`;
+winRateElement.textContent = `${winRate}%`;
+}
+
+// Cash out functionality
+function cashOut(betId) {
+const bet = betHistory.find(b => b.id === betId);
+if (!bet) return;
+
+const cashOutAmount = bet.totalAmount * 0.7; // 70% of stake
+userBalance += cashOutAmount;
+updateBalanceDisplay();
+
+bet.status = 'Cashed Out';
+updateBetHistory();
+
+alert(`Cash out successful! You received ${cashOutAmount.toFixed(2)} KSH`);
+}
+
+// Block all clicks when not authenticated
+document.addEventListener('DOMContentLoaded', function() {
+const authOverlay = document.getElementById('authOverlay');
+
+// Prevent interaction with background elements
+authOverlay.addEventListener('click', function(e) {
+if (e.target === authOverlay) {
+e.stopPropagation();
+}
+});
+
+// Block all clicks on the main content when not authenticated
+document.addEventListener('click', function(e) {
+if (!isAuthenticated && !authOverlay.contains(e.target)) {
+e.preventDefault();
+e.stopPropagation();
+alert('Please login or signup to continue');
+}
+}, true);
+});
+
+// Clean up on page unload
+window.addEventListener('beforeunload', function() {
+if (oddsUpdateInterval) {
+clearInterval(oddsUpdateInterval);
+}
+if (fixturesUpdateInterval) {
+clearInterval(fixturesUpdateInterval);
+}
+if (topScorersUpdateInterval) {
+clearInterval(topScorersUpdateInterval);
+}
+});
+
+// Fix navigation function to work with settings buttons
+function showPage(pageName) {
+// Hide all pages
+const pages = document.querySelectorAll('.page');
+pages.forEach(page => page.classList.remove('active'));
+
+// Remove active class from all nav links
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => link.classList.remove('active'));
+
+// Show selected page
+document.getElementById(pageName + 'Page').classList.add('active');
+
+// Add active class to corresponding nav link
+const activeNavLink = document.querySelector(`.nav-link[onclick="showPage('${pageName}')"]`);
+if (activeNavLink) {
+activeNavLink.classList.add('active');
+}
+}
+</script>
+
+</body>
+</html>
